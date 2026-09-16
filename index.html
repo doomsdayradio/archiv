@@ -113,8 +113,15 @@
       </article>
 
       <section class="specimen-section" data-component="NowPlaying">
-          <div class="archive-card-copy" data-region="track">
-              <img id="coverImage" src="./assets/ddd_logo_transparent_dark_bgs.png" alt="" hidden>
+        <div class="archive-grid">
+          <article class="archive-card">
+            <img id="coverImage" src="./assets/ddd_logo_transparent_dark_bgs.png" alt="Doomsday Dispatch Sticker" />
+            <div class="archive-card-copy">
+              <span class="ddd-label">CURRENT ARTWORK</span>
+            </div>
+          </article>
+          <article class="archive-card archive-card--text" data-region="track">
+            <div class="archive-card-copy">
               <span class="ddd-label">NOW PLAYING</span>
               <h2 id="nowTitle">Keine Tracks geladen</h2>
               <p id="nowMeta">Lege MP3-Dateien in <code>mp3/</code> ab und trage sie in <code>playlist.json</code> ein.</p>
@@ -125,7 +132,9 @@
                 </div>
                 <div class="led-row" id="ledRow" aria-label="20-Segment Signal-LED Pegelanzeige"></div>
               </div>
-              </div>
+            </div>
+          </article>
+        </div>
             </div>
           <div class="archive-grid">
             <div class="archive-card archive-card--text"><div class="archive-card-copy">
