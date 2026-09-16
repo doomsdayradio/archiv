@@ -52,14 +52,14 @@
 
     <section class="layout" data-region="content">
       <section class="left-stack signal-rail" data-component="SignalRail">
-        <section class="module-card module scope-shell waveform-display" data-component="WaveformDisplay" data-state="active">
-          <div class="scope-bezel">
+        <section class="module-card module waveform-display" data-component="WaveformDisplay" data-state="active">
+          <div class="scope-card">
+            <div class="scope-header">
+              <span class="sample-label" id="scopeMode">WAVEFORM // STANDBY</span>
+              <span class="scope-metric" id="scopeSignal">LEVEL 00</span>
+            </div>
             <div class="scope-screen">
-              <canvas id="scopeCanvas" width="1100" height="320"></canvas>
-              <div class="scope-overlay">
-                <div class="scope-chip" id="scopeMode">Waveform // standby</div>
-                <div class="scope-chip" id="scopeSignal">Level 00</div>
-              </div>
+              <canvas id="scopeCanvas" width="640" height="86" aria-label="Echtzeit-Waveform-Monitor"></canvas>
             </div>
           </div>
         </section>
@@ -73,9 +73,9 @@
 
           <div class="control-row">
             <div class="button-row">
-              <button id="prevBtn" class="blink-hint icon-btn ddd-focus" type="button" aria-label="Vorheriger Track" title="Vorheriger Track"><i class="fa-solid fa-backward-step" aria-hidden="true"></i></button>
-              <button id="playBtn" class="button-main blink-hint icon-btn ddd-focus" type="button" aria-label="Wiedergabe starten" title="Wiedergabe starten"><i class="fa-solid fa-play" aria-hidden="true"></i></button>
-              <button id="nextBtn" class="blink-hint icon-btn ddd-focus" type="button" aria-label="Nächster Track" title="Nächster Track"><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button>
+              <button id="prevBtn" class="transport-btn transport-btn--prev ddd-focus" type="button" aria-label="Vorheriger Track" title="Vorheriger Track"><span class="transport-icon" aria-hidden="true">⏮</span></button>
+              <button id="playBtn" class="transport-btn transport-btn--play is-active ddd-focus" type="button" aria-label="Wiedergabe starten" title="Wiedergabe starten"><span class="transport-icon" aria-hidden="true">▶</span></button>
+              <button id="nextBtn" class="transport-btn transport-btn--skip ddd-focus" type="button" aria-label="Nächster Track" title="Nächster Track"><span class="transport-icon" aria-hidden="true">⏭</span></button>
             </div>
 
             <div class="knob-rack hardware-knob" data-component="HardwareKnob">
@@ -144,7 +144,13 @@
               <div class="eyebrow">Now playing</div>
               <h2 class="track-title" id="nowTitle">Keine Tracks geladen</h2>
               <div class="meta" id="nowMeta">Lege MP3-Dateien in <code>docs/story/archiv/mp3/</code> ab und trage sie in <code>docs/story/archiv/mp3/playlist.json</code> ein.</div>
-              <div class="led-row" id="ledRow"></div>
+              <div class="led-meter-wrapper">
+                <div class="meter-meta">
+                  <span class="sample-label">SIGNAL INTENSITY PEAK METER</span>
+                  <span class="meter-readout">20-SEGMENT</span>
+                </div>
+                <div class="led-row" id="ledRow" aria-label="20-Segment Signal-LED Pegelanzeige"></div>
+              </div>
             </div>
           </div>
 
@@ -287,7 +293,7 @@
 
     for (let i = 0; i < 20; i += 1) {
       const led = document.createElement("div");
-      led.className = "led";
+      led.className = "led-segment";
       ledRow.appendChild(led);
     }
 
@@ -746,8 +752,11 @@
 
     function updatePlayButton() {
       playBtn.innerHTML = audio.paused
-        ? '<i class="fa-solid fa-play" aria-hidden="true"></i>'
-        : '<i class="fa-solid fa-pause" aria-hidden="true"></i>';
+        ? '<span class="transport-icon" aria-hidden="true">▶</span>'
+        : '<span class="transport-icon" aria-hidden="true">❚❚</span>';
+      playBtn.classList.toggle("is-active", !audio.paused);
+      playBtn.classList.toggle("transport-btn--pause", !audio.paused);
+      playBtn.classList.toggle("transport-btn--play", audio.paused);
       playBtn.setAttribute("aria-label", audio.paused ? "Wiedergabe starten" : "Wiedergabe pausieren");
       playBtn.title = audio.paused ? "Wiedergabe starten" : "Wiedergabe pausieren";
       metricMode.textContent = audio.paused ? "Deck idle" : "Deck hot";
@@ -935,7 +944,7 @@
       const litCount = Math.max(0, Math.min(leds.length, Math.round(level * leds.length)));
       const flickerSeed = (audio.currentTime || 0) * 19.7 + performance.now() * 0.006;
       leds.forEach((led, index) => {
-        led.className = "led";
+        led.className = "led-segment";
         const ratio = index / Math.max(1, leds.length - 1);
         const edgeDistance = litCount > 0 ? Math.abs(index - (litCount - 1)) : leds.length;
         const instability = Math.max(0, Math.min(1, (level * 0.75) + (ratio * 0.35)));
