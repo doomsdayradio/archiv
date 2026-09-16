@@ -1,106 +1,1378 @@
 <!doctype html>
-<html lang="de" data-theme="dark">
+<html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Archiv // Doomsday Radio</title>
-  <meta name="description" content="Hörbuch- und Audioarchiv von Doomsday Radio mit Buchauswahl, Hintergrundmusik und Audioplayer.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=VT323&display=swap">
-  <link rel="stylesheet" href="style.css">
-  <script src="vendor/jszip.min.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doomsday Dispatch // Radio Deck</title>
+  <meta name="description" content="Radio Deck mit Archiv und Songs aus der postapokalyptischen Welt von Doomsday Radio." />
+  <link rel="canonical" href="https://doomsday.radio/story/archiv/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Doomsday Radio" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="Doomsday Dispatch // Radio Deck" />
+  <meta property="og:description" content="Player und Archiv fuer die Endzeit-Sendungen von Doomsday Radio." />
+  <meta property="og:url" content="https://doomsday.radio/story/archiv/" />
+  <meta property="og:image" content="https://doomsday.radio/story/teaser/assets/ddd_radio_logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Doomsday Dispatch // Radio Deck" />
+  <meta name="twitter:description" content="Player und Archiv fuer die Endzeit-Sendungen von Doomsday Radio." />
+  <meta name="twitter:image" content="https://doomsday.radio/story/teaser/assets/ddd_radio_logo.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=VT323&display=swap"
+  />
+  <link rel='stylesheet' href='style.css' />
 </head>
 <body>
-  <main class="radio terminal-shell">
-    <header class="terminal-bar">
-      <a class="back-link" href="../">← Story</a>
-      <div class="terminal-id"><span class="status-dot"></span> ARCHIVKNOTEN 07 // HÖRBUCH-PLAYER</div>
-      <div class="header-actions">
-        <select id="bookSelector" class="book-select" title="Buch auswählen">
-          <option value="">Wird geladen...</option>
-        </select>
-        <label for="epubInput" class="upload-btn" title="Eigene .epub-Datei öffnen">
-          📁 Buch öffnen
-        </label>
-        <input type="file" id="epubInput" accept=".epub" style="display:none">
-        <button id="themeToggleBtn" class="theme-btn" type="button" title="Hell/Dunkel umschalten" aria-label="Hell/Dunkel umschalten">🌙</button>
+  <main class="radio">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-box">
+          <img src="./assets/ddd_logo_transparent_dark_bgs.png" alt="Doomsday Dispatch Logo" />
+        </div>
+        <div>
+          <h1>DOOMSDAY RADIO DECK</h1>
+        </div>
       </div>
+      <div class="ticker" id="statusText" aria-label="Signal stabil // Lade Playlist"></div>
     </header>
 
-    <section class="reader-frame" aria-label="EPUB Reader Container">
-      <aside class="archive-rail">
-        <div class="rail-mark">DR<br><span>AUDIO</span></div>
-        <div class="rail-label">DOOMSDAY<br>ARCHIV</div>
-        <div class="rail-line"></div>
-        <div class="rail-meta" id="railMeta">DATENSATZ<br>HÖRBUCH</div>
+    <section class="layout">
+      <section class="left-stack">
+        <section class="module scope-shell">
+          <div class="scope-bezel">
+            <div class="scope-screen">
+              <canvas id="scopeCanvas" width="1100" height="320"></canvas>
+              <div class="scope-overlay">
+                <div class="scope-chip" id="scopeMode">Waveform // standby</div>
+                <div class="scope-chip" id="scopeSignal">Level 00</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="module transport">
+          <div class="progress-meta">
+            <span id="currentTime">00:00</span>
+            <span id="duration">00:00</span>
+          </div>
+          <input id="seekbar" type="range" min="0" max="100" step="0.1" value="0" aria-label="Trackposition" title="Trackposition" />
+
+          <div class="control-row">
+            <div class="button-row">
+              <button id="prevBtn" class="blink-hint icon-btn" type="button" aria-label="Vorheriger Track" title="Vorheriger Track"><i class="fa-solid fa-backward-step" aria-hidden="true"></i></button>
+              <button id="playBtn" class="button-main blink-hint icon-btn" type="button" aria-label="Wiedergabe starten" title="Wiedergabe starten"><i class="fa-solid fa-play" aria-hidden="true"></i></button>
+              <button id="nextBtn" class="blink-hint icon-btn" type="button" aria-label="Nächster Track" title="Nächster Track"><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button>
+            </div>
+
+            <div class="knob-rack">
+              <div class="knob-unit">
+                <div class="knob-shell">
+                  <div
+                    class="knob"
+                    id="volumeKnob"
+                    role="slider"
+                    tabindex="0"
+                    aria-label="Volume"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="85"
+                  >
+                    <div class="knob-scale" id="volumeScale"></div>
+                  </div>
+                </div>
+                <label for="volumeKnob">Volume</label>
+              </div>
+            </div>
+
+            <div class="switch-bank">
+              <div class="toggle-switch">
+                <input id="shuffleBtn" type="checkbox" />
+                <label class="toggle-hardware" for="shuffleBtn" aria-label="Shuffle">
+                  <span class="toggle-slot" aria-hidden="true"></span>
+                  <span class="toggle-lever" aria-hidden="true"></span>
+                  <span class="toggle-led" aria-hidden="true"></span>
+                  <span class="toggle-legend" aria-hidden="true"><span>I</span><span>O</span></span>
+                </label>
+                <label class="toggle-caption" for="shuffleBtn">Shuffle</label>
+              </div>
+              <div class="toggle-switch">
+                <input id="repeatBtn" type="checkbox" />
+                <label class="toggle-hardware" for="repeatBtn" aria-label="Repeat">
+                  <span class="toggle-slot" aria-hidden="true"></span>
+                  <span class="toggle-lever" aria-hidden="true"></span>
+                  <span class="toggle-led" aria-hidden="true"></span>
+                  <span class="toggle-legend" aria-hidden="true"><span>I</span><span>O</span></span>
+                </label>
+                <label class="toggle-caption" for="repeatBtn">Repeat</label>
+              </div>
+              <div class="toggle-switch">
+                <input id="scopeToggleBtn" type="checkbox" checked />
+                <label class="toggle-hardware" for="scopeToggleBtn" aria-label="Display">
+                  <span class="toggle-slot" aria-hidden="true"></span>
+                  <span class="toggle-lever" aria-hidden="true"></span>
+                  <span class="toggle-led" aria-hidden="true"></span>
+                  <span class="toggle-legend" aria-hidden="true"><span>I</span><span>O</span></span>
+                </label>
+                <label class="toggle-caption" for="scopeToggleBtn">Display</label>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <section class="module">
+          <div class="np-grid">
+            <div class="cover">
+              <img id="coverImage" src="./assets/ddd_logo_transparent_dark_bgs.png" alt="Doomsday Dispatch Sticker" />
+            </div>
+
+            <div class="np-copy">
+              <div class="eyebrow">Now playing</div>
+              <h2 class="track-title" id="nowTitle">Keine Tracks geladen</h2>
+              <div class="meta" id="nowMeta">Lege MP3-Dateien in <code>docs/story/archiv/mp3/</code> ab und trage sie in <code>docs/story/archiv/mp3/playlist.json</code> ein.</div>
+              <div class="led-row" id="ledRow"></div>
+            </div>
+          </div>
+
+          <div class="status-grid">
+            <div class="status-card">
+              <div class="status-label">Artist</div>
+              <div class="status-value" id="metricArtist">-</div>
+            </div>
+            <div class="status-card">
+              <div class="status-label">Zone</div>
+              <div class="status-value" id="metricZone">-</div>
+            </div>
+            <div class="status-card">
+              <div class="status-label">Track</div>
+              <div class="status-value" id="metricIndex">00 / 00</div>
+            </div>
+            <div class="status-card">
+              <div class="status-label">Mode</div>
+              <div class="status-value" id="metricMode">Deck idle</div>
+            </div>
+          </div>
+
+        </section>
+      </section>
+
+      <aside class="right-panel">
+        <div class="deck">
+        <div class="lcd playlist-deck" id="playlistDeck">
+          <img class="playlist-bg-art" src="./assets/chimaeren-sprite.png" alt="" aria-hidden="true" />
+          <div class="playlist-head">
+            <h3 class="playlist-title">Wasteland Playlist</h3>
+            <div class="playlist-sub">Tracks werden aus <code>docs/story/archiv/mp3/playlist.json</code> geladen. MP3-Dateien liegen direkt in <code>docs/story/archiv/mp3/</code>.</div>
+          </div>
+          <div class="playlist-lag-stack">
+            <div class="playlist-info-line" id="playlistInfo">Lade Playlist...</div>
+            <div class="playlist-lag-title" id="playlistLagTitle">Track queue // standby</div>
+            <div class="playlist-lag-meta" id="playlistLagMeta">Kein Track selektiert // warte auf Signal</div>
+          </div>
+          <div class="lyrics-panel">
+            <div class="lyrics-title">Lyrics // standby</div>
+            <div class="lyrics-body" id="lyricsBody">Keine Lyrics geladen // waehle einen Track oder hinterlege "lyrics" in docs/story/archiv/mp3/playlist.json</div>
+          </div>
+          <div class="playlist" id="playlist"></div>
+        </div>
+        </div>
       </aside>
-
-      <div class="reader-main">
-        <div class="reader-heading">
-          <div>
-            <p class="eyebrow" id="bookEyebrow">AUDIOARCHIV // BUCHBESTAND</p>
-            <h1 id="bookTitle">Wir berichten,<br><em>selbst wenn keiner mehr zuhört.</em></h1>
-            <p class="dek" id="bookSubtitle">Die letzte Sendung von Viktor Weiß. Ein Sender. Eine Liste. Ein Krater.</p>
-          </div>
-          <div class="stamp" id="bookStamp">BESTAND<br><strong id="bookFormatTag">AUDIO</strong></div>
-        </div>
-
-        <!-- BGM & Audiobook Control Bar -->
-        <div class="media-deck">
-          <div class="bgm-player">
-            <button id="bgmToggleBtn" class="bgm-btn" type="button" title="Hintergrundmusik starten/pausieren">
-              <span class="icon">♫</span> <span id="bgmStateLabel">BGM abspielen</span>
-            </button>
-            <select id="bgmTrackSelect" class="bgm-select" title="Hintergrundmusik-Track wählen">
-              <option value="">Keine Musik</option>
-            </select>
-            <input type="range" id="bgmVolume" class="bgm-volume" min="0" max="1" step="0.05" value="0.4" title="BGM Lautstärke">
-          </div>
-
-          <button id="audiobookToggleBtn" class="audiobook-btn" type="button" title="Hörbuch-Player ein/ausblenden">
-            🎙️ Hörbuch
-          </button>
-        </div>
-
-        <!-- Collapsible Audiobook Deck -->
-        <div class="audio-deck hidden" id="audiobookDeck" aria-label="Hörbuch-Player">
-          <div class="audio-deck-header">
-            <span class="audio-tag">AUDIOAUFZEICHNUNG // HÖRBUCH</span>
-            <span class="audio-title" id="audiobookTitle">VOLLSTÄNDIGE FASSUNG (31 MB)</span>
-          </div>
-          <audio class="audio-player" id="audioPlayer" controls preload="metadata">
-            Ihr Browser unterstützt das Audio-Element nicht.
-          </audio>
-        </div>
-
-        <!-- Reader Controls -->
-        <div class="reader-controls" aria-label="Lesewerkzeuge">
-          <button class="tool-button" id="smaller" type="button" title="Schrift verkleinern" aria-label="Schrift verkleinern">A−</button>
-          <button class="tool-button" id="larger" type="button" title="Schrift vergrößern" aria-label="Schrift vergrößern">A+</button>
-          <span class="control-divider"></span>
-          <span class="page-readout" id="pageReadout">KAPITEL 01 / 01</span>
-        </div>
-
-        <!-- Dynamic Book Content Area -->
-        <article class="book" id="book">
-          <div class="loading-state">
-            <span class="spinner"></span> Buch wird geladen und gerendert...
-          </div>
-        </article>
-
-        <!-- Footer Navigation -->
-        <footer class="reader-footer">
-          <div class="progress-track"><span id="progressBar"></span></div>
-          <button class="nav-button" id="prev" type="button" aria-label="Vorheriges Kapitel" title="Vorheriges Kapitel">←</button>
-          <div class="nav-status"><span id="chapterLabel">KAPITEL 01</span><span class="nav-hint">PFEILTASTEN ODER WISCHEN</span></div>
-          <button class="nav-button" id="next" type="button" aria-label="Nächstes Kapitel" title="Nächstes Kapitel">→</button>
-        </footer>
-      </div>
     </section>
+
+    <audio id="audio" class="hidden-audio" preload="metadata"></audio>
+    <script id="playlistFallback" type="application/json">
+      {
+        "tracks": [
+          {
+            "title": "Ende Offen - Folge 1: Funktionstest",
+            "artist": "Doomsday Dispatch",
+            "file": "ddd_ende_offen.mp3",
+            "zone": "Doomsday Dispatch",
+            "duration_hint": "24:38",
+            "description": "Erste Folge eines Podcasts von Mad Dog, als Zeitkapsel, um zu dokumentieren, was passiert ist und wie die Welt aussieht."
+          },
+          {
+            "title": "Calling All the Lost Ones",
+            "artist": "Rostkoeter",
+            "file": "calling-all-the-lost-ones.mp3",
+            "zone": "Doomsday Dispatch",
+            "duration_hint": "03:42",
+            "description": "Die Strassenhymne fuer verlorene Fahrer, kaputte Radios und die letzte laute Stimme im Aether."
+          }
+        ]
+      }
+    </script>
   </main>
 
-  <script src="script.js"></script>
-  <script defer src="../../analytics-loader.js"></script>
+  <script>
+    const audio = document.getElementById("audio");
+    const playlistEl = document.getElementById("playlist");
+    const playlistInfo = document.getElementById("playlistInfo");
+    const playlistDeck = document.getElementById("playlistDeck");
+    const playlistLagTitle = document.getElementById("playlistLagTitle");
+    const playlistLagMeta = document.getElementById("playlistLagMeta");
+    const lyricsBody = document.getElementById("lyricsBody");
+    const coverImage = document.getElementById("coverImage");
+    const statusText = document.getElementById("statusText");
+    const nowTitle = document.getElementById("nowTitle");
+    const nowMeta = document.getElementById("nowMeta");
+    const metricArtist = document.getElementById("metricArtist");
+    const metricZone = document.getElementById("metricZone");
+    const metricIndex = document.getElementById("metricIndex");
+    const metricMode = document.getElementById("metricMode");
+    const currentTimeEl = document.getElementById("currentTime");
+    const durationEl = document.getElementById("duration");
+    const seekbar = document.getElementById("seekbar");
+    const playBtn = document.getElementById("playBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const repeatBtn = document.getElementById("repeatBtn");
+    const scopeToggleBtn = document.getElementById("scopeToggleBtn");
+    const scopeCanvas = document.getElementById("scopeCanvas");
+    const scopeMode = document.getElementById("scopeMode");
+    const scopeSignal = document.getElementById("scopeSignal");
+    const ledRow = document.getElementById("ledRow");
+    const volumeKnob = document.getElementById("volumeKnob");
+    const volumeScale = document.getElementById("volumeScale");
+
+    let playlist = [];
+    let currentIndex = -1;
+    let isShuffle = false;
+    let isRepeat = false;
+    let scopeEnabled = true;
+
+    let animationFrameId;
+    let fakeLevel = 0;
+    let audioContext = null;
+    let analyser = null;
+    let timeData = null;
+    let freqData = null;
+    let captureSource = null;
+    let usingRealWave = false;
+    let fileWaveBuffer = null;
+    let fileWaveChannel = null;
+    let decodedTrackSrc = "";
+    let activeTimedLyrics = [];
+    let activeTimedLyricsNodes = [];
+    let activeTimedLyricsIndex = -1;
+    let plainLyricsScrollEnabled = false;
+    let lastPlainLyricsScrollTop = -1;
+    let currentCoverObjectUrl = "";
+    const WAVE_SYNC_OFFSET = 0.023;
+    let visualTimeOverride = null;
+    const controls = {
+      volume: 0.85
+    };
+    const playlistLcdState = {
+      title: "Track queue // standby",
+      meta: "Kein Track selektiert // warte auf Signal",
+      info: "Lade Playlist...",
+      timer: 0
+    };
+
+    for (let i = 0; i < 20; i += 1) {
+      const led = document.createElement("div");
+      led.className = "led";
+      ledRow.appendChild(led);
+    }
+
+    function buildKnobScale(container) {
+      for (let i = 0; i <= 10; i += 1) {
+        const tick = document.createElement("span");
+        tick.className = `knob-tick${i % 5 === 0 ? " major" : ""}`;
+        const angle = -130 + (i * 26);
+        tick.style.transform = `translate(-50%, -50%) rotate(${angle}deg) translateY(-31px)`;
+        container.appendChild(tick);
+      }
+    }
+
+    buildKnobScale(volumeScale);
+
+    function bindInteractiveKnob(element, key, step = 0.01) {
+      let dragState = null;
+
+      const commitFromDelta = (delta) => {
+        setControlValue(key, controls[key] + (delta * step));
+      };
+
+      element.addEventListener("pointerdown", (event) => {
+        dragState = {
+          pointerId: event.pointerId,
+          startY: event.clientY,
+          startValue: controls[key]
+        };
+        element.classList.add("dragging");
+        element.setPointerCapture(event.pointerId);
+        event.preventDefault();
+      });
+
+      element.addEventListener("pointermove", (event) => {
+        if (!dragState || event.pointerId !== dragState.pointerId) return;
+        const deltaY = dragState.startY - event.clientY;
+        const nextValue = dragState.startValue + (deltaY / 140);
+        setControlValue(key, nextValue);
+      });
+
+      const release = (event) => {
+        if (!dragState || event.pointerId !== dragState.pointerId) return;
+        element.classList.remove("dragging");
+        if (element.hasPointerCapture(event.pointerId)) {
+          element.releasePointerCapture(event.pointerId);
+        }
+        dragState = null;
+      };
+
+      element.addEventListener("pointerup", release);
+      element.addEventListener("pointercancel", release);
+      element.addEventListener("wheel", (event) => {
+        event.preventDefault();
+        commitFromDelta(event.deltaY < 0 ? 2 : -2);
+      }, { passive: false });
+
+      element.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowUp" || event.key === "ArrowRight") {
+          event.preventDefault();
+          commitFromDelta(1);
+        } else if (event.key === "ArrowDown" || event.key === "ArrowLeft") {
+          event.preventDefault();
+          commitFromDelta(-1);
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          setControlValue(key, 0);
+        } else if (event.key === "End") {
+          event.preventDefault();
+          setControlValue(key, 1);
+        }
+      });
+    }
+
+    function formatTime(seconds) {
+      if (!Number.isFinite(seconds)) return "00:00";
+      const total = Math.max(0, Math.floor(seconds));
+      const mins = String(Math.floor(total / 60)).padStart(2, "0");
+      const secs = String(total % 60).padStart(2, "0");
+      return `${mins}:${secs}`;
+    }
+
+    const SEGMENT_MAP = {
+      "0": ["a", "b", "c", "d", "e", "f"],
+      "1": ["b", "c"],
+      "2": ["a", "b", "d", "e", "g"],
+      "3": ["a", "b", "c", "d", "g"],
+      "4": ["b", "c", "f", "g"],
+      "5": ["a", "c", "d", "f", "g"],
+      "6": ["a", "c", "d", "e", "f", "g"],
+      "7": ["a", "b", "c"],
+      "8": ["a", "b", "c", "d", "e", "f", "g"],
+      "9": ["a", "b", "c", "d", "f", "g"],
+      "A": ["a", "b", "c", "e", "f", "g"],
+      "B": ["c", "d", "e", "f", "g"],
+      "C": ["a", "d", "e", "f"],
+      "D": ["b", "c", "d", "e", "g"],
+      "E": ["a", "d", "e", "f", "g"],
+      "F": ["a", "e", "f", "g"],
+      "G": ["a", "c", "d", "e", "f"],
+      "H": ["b", "c", "e", "f", "g"],
+      "I": ["b", "c"],
+      "J": ["b", "c", "d", "e"],
+      "K": ["e", "f", "g"],
+      "L": ["d", "e", "f"],
+      "M": ["a", "c", "e", "g"],
+      "N": ["c", "e", "g"],
+      "O": ["a", "b", "c", "d", "e", "f"],
+      "P": ["a", "b", "e", "f", "g"],
+      "Q": ["a", "b", "c", "f", "g"],
+      "R": ["e", "g"],
+      "S": ["a", "c", "d", "f", "g"],
+      "T": ["d", "e", "f", "g"],
+      "U": ["b", "c", "d", "e", "f"],
+      "V": ["c", "d", "e"],
+      "W": ["b", "d", "f"],
+      "X": ["b", "c", "e", "f", "g"],
+      "Y": ["b", "c", "d", "f", "g"],
+      "Z": ["a", "b", "d", "e", "g"],
+      "-": ["g"],
+      "_": ["d"],
+      ".": ["dot"],
+      ":": ["colon-top", "colon-bottom"],
+      "/": ["slash"],
+      " ": []
+    };
+
+    function createSegmentChar(char) {
+      const normalized = char.toUpperCase();
+      const activeSegments = SEGMENT_MAP[normalized] || [];
+      const node = document.createElement("span");
+      node.className = `seg-char${normalized === " " ? " space" : ""}${normalized === "M" || normalized === "W" ? " wide" : ""}`;
+      if (normalized !== " ") {
+        ["a", "b", "c", "d", "e", "f", "g", "dot", "slash", "colon-top", "colon-bottom"].forEach((segment) => {
+          const seg = document.createElement("span");
+          seg.className = `seg seg-${segment}${activeSegments.includes(segment) ? " on" : ""}`;
+          node.appendChild(seg);
+        });
+      }
+      return node;
+    }
+
+    function renderTicker(text) {
+      statusText.innerHTML = "";
+      statusText.setAttribute("aria-label", text);
+      const wrap = document.createElement("div");
+      wrap.className = "seg-ticker";
+      Array.from((text || "").toUpperCase()).slice(0, 34).forEach((char) => {
+        wrap.appendChild(createSegmentChar(char));
+      });
+      statusText.appendChild(wrap);
+    }
+
+    function setStatus(text) {
+      renderTicker(text);
+    }
+
+    function resetCoverArt() {
+      if (currentCoverObjectUrl) {
+        URL.revokeObjectURL(currentCoverObjectUrl);
+        currentCoverObjectUrl = "";
+      }
+      coverImage.src = "./assets/ddd_logo_transparent_dark_bgs.png";
+      coverImage.alt = "Doomsday Dispatch Sticker";
+    }
+
+    function readSynchsafeInteger(bytes, offset) {
+      return (
+        ((bytes[offset] & 0x7f) << 21) |
+        ((bytes[offset + 1] & 0x7f) << 14) |
+        ((bytes[offset + 2] & 0x7f) << 7) |
+        (bytes[offset + 3] & 0x7f)
+      );
+    }
+
+    function readFrameSize(bytes, offset, versionMajor) {
+      if (versionMajor === 4) {
+        return readSynchsafeInteger(bytes, offset);
+      }
+      return (
+        (bytes[offset] << 24) |
+        (bytes[offset + 1] << 16) |
+        (bytes[offset + 2] << 8) |
+        bytes[offset + 3]
+      ) >>> 0;
+    }
+
+    function extractApicBlob(arrayBuffer) {
+      const bytes = new Uint8Array(arrayBuffer);
+      if (bytes.length < 10) return null;
+      if (String.fromCharCode(bytes[0], bytes[1], bytes[2]) !== "ID3") return null;
+
+      const versionMajor = bytes[3];
+      const tagSize = readSynchsafeInteger(bytes, 6);
+      let offset = 10;
+      const end = Math.min(bytes.length, 10 + tagSize);
+
+      while (offset + 10 <= end) {
+        const frameId = String.fromCharCode(bytes[offset], bytes[offset + 1], bytes[offset + 2], bytes[offset + 3]);
+        const frameSize = readFrameSize(bytes, offset + 4, versionMajor);
+        if (!frameId.trim() || frameSize <= 0) break;
+
+        const frameStart = offset + 10;
+        const frameEnd = Math.min(end, frameStart + frameSize);
+        if ((frameId === "APIC" || frameId === "PIC") && frameEnd > frameStart + 4) {
+          const frame = bytes.slice(frameStart, frameEnd);
+          const encoding = frame[0];
+          let cursor = 1;
+          let mimeType = "image/jpeg";
+
+          if (frameId === "APIC") {
+            let mimeEnd = cursor;
+            while (mimeEnd < frame.length && frame[mimeEnd] !== 0) mimeEnd += 1;
+            mimeType = new TextDecoder("latin1").decode(frame.slice(cursor, mimeEnd)) || mimeType;
+            cursor = mimeEnd + 1;
+          } else {
+            mimeType = `image/${new TextDecoder("latin1").decode(frame.slice(cursor, cursor + 3)).toLowerCase()}`;
+            cursor += 3;
+          }
+
+          cursor += 1;
+
+          if (encoding === 0 || encoding === 3) {
+            while (cursor < frame.length && frame[cursor] !== 0) cursor += 1;
+            cursor += 1;
+          } else {
+            while (cursor + 1 < frame.length && !(frame[cursor] === 0 && frame[cursor + 1] === 0)) cursor += 2;
+            cursor += 2;
+          }
+
+          if (cursor >= frame.length) return null;
+          return new Blob([frame.slice(cursor)], { type: mimeType });
+        }
+
+        offset = frameEnd;
+      }
+
+      return null;
+    }
+
+    async function loadEmbeddedCover(src, track) {
+      resetCoverArt();
+      try {
+        const response = await fetch(src, { cache: "force-cache" });
+        if (!response.ok) return;
+        const buffer = await response.arrayBuffer();
+        const blob = extractApicBlob(buffer);
+        if (!blob) return;
+        currentCoverObjectUrl = URL.createObjectURL(blob);
+        coverImage.src = currentCoverObjectUrl;
+        coverImage.alt = `${track?.title || "Track"} Cover`;
+      } catch (error) {
+        console.warn("embedded cover art unavailable, using default cover", error);
+      }
+    }
+
+    function commitPlaylistLcd(title, meta, info) {
+      playlistLcdState.title = title;
+      playlistLcdState.meta = meta;
+      playlistLcdState.info = info;
+      playlistLagTitle.textContent = title;
+      playlistLagMeta.textContent = meta;
+      playlistInfo.textContent = info;
+    }
+
+    function queuePlaylistLcd(title, meta, info, immediate = false) {
+      if (playlistLcdState.timer) {
+        window.clearTimeout(playlistLcdState.timer);
+        playlistLcdState.timer = 0;
+      }
+      if (immediate) {
+        commitPlaylistLcd(title, meta, info);
+        return;
+      }
+      const delay = 170 + Math.random() * 220;
+      playlistLcdState.timer = window.setTimeout(() => {
+        commitPlaylistLcd(title, meta, info);
+        playlistLcdState.timer = 0;
+      }, delay);
+    }
+
+    function setKnobAngle(element, value) {
+      const angle = -130 + (value * 260);
+      element.style.setProperty("--knob-angle", `${angle}deg`);
+    }
+
+    function updateKnobUi(key) {
+      const value = controls[key];
+      const percent = Math.round(value * 100);
+      if (key === "volume") {
+        setKnobAngle(volumeKnob, value);
+        volumeKnob.setAttribute("aria-valuenow", String(percent));
+      }
+    }
+
+    function applyVolume() {
+      audio.volume = controls.volume;
+      updateKnobUi("volume");
+    }
+
+    function setControlValue(key, value) {
+      const clamped = Math.max(0, Math.min(1, value));
+      controls[key] = Math.round(clamped * 100) / 100;
+      if (key === "volume") applyVolume();
+    }
+
+    function updateMetrics(track) {
+      metricArtist.textContent = track ? (track.artist || "-") : "-";
+      metricZone.textContent = track ? (track.zone || "-") : "-";
+      metricIndex.textContent = playlist.length
+        ? `${String(currentIndex + 1).padStart(2, "0")} / ${String(playlist.length).padStart(2, "0")}`
+        : "00 / 00";
+      metricMode.textContent = audio.paused ? "Deck idle" : "Deck hot";
+    }
+
+    function syncTimedLyrics(force = false) {
+      if (!lyricsBody) return;
+      if (!activeTimedLyrics.length || !activeTimedLyricsNodes.length) {
+        if (plainLyricsScrollEnabled && Number.isFinite(audio.duration) && audio.duration > 0) {
+          const maxScroll = Math.max(0, lyricsBody.scrollHeight - lyricsBody.clientHeight);
+          const progress = Math.max(0, Math.min(1, (audio.currentTime || 0) / audio.duration));
+          const target = Math.round(maxScroll * progress);
+          if (force || Math.abs(target - lastPlainLyricsScrollTop) > 6) {
+            lyricsBody.scrollTo({ top: target, behavior: force ? "auto" : "smooth" });
+            lastPlainLyricsScrollTop = target;
+          }
+        }
+        return;
+      }
+      const t = audio.currentTime || 0;
+      let nextIndex = -1;
+      for (let i = 0; i < activeTimedLyrics.length; i += 1) {
+        if (t >= activeTimedLyrics[i].time) nextIndex = i;
+        else break;
+      }
+      if (!force && nextIndex === activeTimedLyricsIndex) return;
+      activeTimedLyricsIndex = nextIndex;
+      const activeNode = activeTimedLyricsNodes[nextIndex];
+      if (activeNode) {
+        const top = activeNode.offsetTop - Math.max(18, (lyricsBody.clientHeight * 0.32));
+        lyricsBody.scrollTo({ top: Math.max(0, top), behavior: force ? "auto" : "smooth" });
+      } else {
+        lyricsBody.scrollTo({ top: 0, behavior: force ? "auto" : "smooth" });
+      }
+    }
+
+    function updateLyricsPanel(track) {
+      if (!lyricsBody) return;
+      activeTimedLyrics = [];
+      activeTimedLyricsNodes = [];
+      activeTimedLyricsIndex = -1;
+      plainLyricsScrollEnabled = false;
+      lastPlainLyricsScrollTop = -1;
+      lyricsBody.classList.remove("timed");
+      if (!track) {
+        lyricsBody.textContent = 'Keine Lyrics geladen // waehle einen Track oder hinterlege "lyrics" in docs/story/archiv/mp3/playlist.json';
+        return;
+      }
+      if (Array.isArray(track.lyrics_timed) && track.lyrics_timed.length) {
+        activeTimedLyrics = track.lyrics_timed
+          .filter((entry) => entry && Number.isFinite(entry.time) && typeof entry.text === "string")
+          .sort((a, b) => a.time - b.time);
+        if (activeTimedLyrics.length) {
+          lyricsBody.innerHTML = "";
+          lyricsBody.classList.add("timed");
+          activeTimedLyricsNodes = activeTimedLyrics.map((entry) => {
+            const line = document.createElement("div");
+            line.className = "lyrics-line";
+            line.textContent = entry.text;
+            lyricsBody.appendChild(line);
+            return line;
+          });
+          syncTimedLyrics(true);
+          return;
+        }
+      }
+      const lyrics = typeof track.lyrics === "string" ? track.lyrics.trim() : "";
+      plainLyricsScrollEnabled = !!lyrics;
+      lyricsBody.textContent = lyrics || 'Keine Lyrics fuer diesen Track hinterlegt // Feld "lyrics" in docs/story/archiv/mp3/playlist.json nutzen';
+      lyricsBody.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    function updateNowPlaying() {
+      const track = playlist[currentIndex];
+      if (!track) {
+        resetCoverArt();
+        nowTitle.textContent = "Keine Tracks geladen";
+        nowMeta.innerHTML = "Lege MP3-Dateien in <code>docs/story/archiv/mp3/</code> ab und trage sie in <code>docs/story/archiv/mp3/playlist.json</code> ein.";
+        updateLyricsPanel(null);
+        queuePlaylistLcd(
+          "Track queue // standby",
+          "Kein Track selektiert // warte auf Signal",
+          playlist.length ? `${playlist.length} track(s) geladen // local deck online` : "Keine Tracks gefunden // docs/story/archiv/mp3/playlist.json pruefen",
+          true
+        );
+        updateMetrics(null);
+        return;
+      }
+      nowTitle.textContent = track.title || track.file;
+      nowMeta.textContent = track.description || "Kein Beschreibungstext";
+      updateLyricsPanel(track);
+      queuePlaylistLcd(
+        track.title || track.file,
+        `${track.artist || "Unknown artist"} // ${track.zone || "No zone"} // ${track.duration_hint || "mp3"}`,
+        `${playlist.length} track(s) geladen // ${audio.paused ? "deck waiting" : "deck hot"}`,
+        false
+      );
+      updateMetrics(track);
+    }
+
+    function renderPlaylist() {
+      playlistEl.innerHTML = "";
+      if (!playlist.length) {
+        queuePlaylistLcd(
+          "Track queue // empty",
+          "Keine MP3s gefunden // docs/story/archiv/mp3/playlist.json pruefen",
+          "Keine Tracks gefunden // docs/story/archiv/mp3/playlist.json pruefen",
+          true
+        );
+        const empty = document.createElement("button");
+        empty.type = "button";
+        empty.className = "track active";
+        empty.innerHTML = `
+          <div class="track-name">Keine MP3s geladen</div>
+          <div class="track-description">Lege Dateien in docs/story/archiv/mp3/ ab und trage sie in playlist.json ein.</div>
+        `;
+        playlistEl.appendChild(empty);
+        return;
+      }
+
+      if (currentIndex === -1) {
+        queuePlaylistLcd(
+          "Track queue // ready",
+          "Waehle einen Track oder starte Deck 01",
+          `${playlist.length} track(s) geladen // local deck online`,
+          true
+        );
+      }
+
+      playlist.forEach((track, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `track${index === currentIndex ? " active" : ""}`;
+        button.innerHTML = `
+          <div class="track-artist">${track.artist || "Unknown artist"}</div>
+          <div class="track-name">${track.title || track.file}</div>
+          <div class="track-description">${track.description || "Kein Beschreibungstext"}</div>
+          <div class="track-footer">
+            <span>${track.zone || "No zone"}</span>
+            <span>${track.duration_hint || "mp3"}</span>
+          </div>
+        `;
+        button.addEventListener("click", () => loadTrack(index, true));
+        playlistEl.appendChild(button);
+      });
+    }
+
+    function updatePlayButton() {
+      playBtn.innerHTML = audio.paused
+        ? '<i class="fa-solid fa-play" aria-hidden="true"></i>'
+        : '<i class="fa-solid fa-pause" aria-hidden="true"></i>';
+      playBtn.setAttribute("aria-label", audio.paused ? "Wiedergabe starten" : "Wiedergabe pausieren");
+      playBtn.title = audio.paused ? "Wiedergabe starten" : "Wiedergabe pausieren";
+      metricMode.textContent = audio.paused ? "Deck idle" : "Deck hot";
+    }
+
+    function computeFakeLevel() {
+      const t = audio.currentTime || 0;
+      const volume = controls.volume;
+      const base = audio.paused ? 0.04 : 0.16 + (Math.sin(t * 2.7) * 0.12) + (Math.sin(t * 7.1) * 0.08);
+      const shaped = Math.max(0.02, Math.min(0.96, base + (volume * 0.22)));
+      fakeLevel = shaped;
+      return fakeLevel;
+    }
+
+    function getDecodedWindowRange() {
+      if (!(fileWaveBuffer && fileWaveChannel && audio.duration)) return null;
+      const visibleSeconds = Math.max(0.14, 0.22 - (controls.volume * 0.04));
+      const baseTime = visualTimeOverride ?? audio.currentTime ?? 0;
+      const correctedTime = Math.max(0, baseTime - WAVE_SYNC_OFFSET);
+      const centerTime = Math.min(audio.duration, correctedTime);
+      const startTime = Math.max(0, centerTime - visibleSeconds / 2);
+      const endTime = Math.min(audio.duration, startTime + visibleSeconds);
+      const sampleRate = fileWaveBuffer.sampleRate;
+      const totalSamples = fileWaveChannel.length;
+      const startSample = Math.max(0, Math.floor(startTime * sampleRate));
+      const endSample = Math.min(totalSamples - 1, Math.floor(endTime * sampleRate));
+      return { startSample, endSample };
+    }
+
+    function ensureAnalyser() {
+      if (analyser) return true;
+      try {
+        const capture = audio.captureStream ? audio.captureStream() : (audio.mozCaptureStream ? audio.mozCaptureStream() : null);
+        if (!capture) {
+          usingRealWave = false;
+          scopeMode.textContent = "Waveform // simulated";
+          return false;
+        }
+
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        analyser = audioContext.createAnalyser();
+        analyser.fftSize = 2048;
+        analyser.smoothingTimeConstant = 0.32;
+        captureSource = audioContext.createMediaStreamSource(capture);
+        captureSource.connect(analyser);
+        timeData = new Uint8Array(analyser.fftSize);
+        freqData = new Uint8Array(analyser.frequencyBinCount);
+        usingRealWave = true;
+        scopeMode.textContent = "Waveform // live";
+        return true;
+      } catch (error) {
+        console.warn("captureStream analyser unavailable, using simulated waveform", error);
+        usingRealWave = false;
+        scopeMode.textContent = "Waveform // simulated";
+        return false;
+      }
+    }
+
+    async function loadDecodedWave(src) {
+      if (decodedTrackSrc === src && fileWaveChannel) return true;
+      try {
+        if (!audioContext) {
+          audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        const response = await fetch(src, { cache: "force-cache" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const buffer = await response.arrayBuffer();
+        const decoded = await audioContext.decodeAudioData(buffer.slice(0));
+        fileWaveBuffer = decoded;
+        fileWaveChannel = decoded.getChannelData(0);
+        decodedTrackSrc = src;
+        scopeMode.textContent = "Waveform // file";
+        return true;
+      } catch (error) {
+        console.warn("decodeAudioData unavailable for waveform, fallback stays active", error);
+        fileWaveBuffer = null;
+        fileWaveChannel = null;
+        decodedTrackSrc = "";
+        if (!usingRealWave) {
+          scopeMode.textContent = "Waveform // fallback";
+        }
+        return false;
+      }
+    }
+
+    function loadTrack(index, autoplay = false) {
+      if (!playlist.length) return;
+      currentIndex = index;
+      const track = playlist[currentIndex];
+      audio.src = `./mp3/${track.file}`;
+      audio.load();
+      loadDecodedWave(audio.src);
+      loadEmbeddedCover(audio.src, track);
+      setStatus(`Signal stabil // ${track.title || track.file}`);
+      updateNowPlaying();
+      renderPlaylist();
+      if (autoplay) {
+        audio.play().catch(() => {
+          setStatus("Autoplay blockiert // manuell starten");
+        });
+      }
+    }
+
+    function nextIndex() {
+      if (!playlist.length) return -1;
+      if (isShuffle && playlist.length > 1) {
+        let next = currentIndex;
+        while (next === currentIndex) {
+          next = Math.floor(Math.random() * playlist.length);
+        }
+        return next;
+      }
+      return (currentIndex + 1) % playlist.length;
+    }
+
+    function prevIndex() {
+      if (!playlist.length) return -1;
+      return (currentIndex - 1 + playlist.length) % playlist.length;
+    }
+
+    async function loadPlaylist() {
+      try {
+        const response = await fetch("./mp3/playlist.json", { cache: "no-store" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        playlist = Array.isArray(data.tracks) ? data.tracks : [];
+        if (!playlist.length) {
+          setStatus("Playlist leer // docs/story/archiv/mp3/playlist.json pruefen");
+          updateNowPlaying();
+          renderPlaylist();
+          return;
+        }
+        loadTrack(0, false);
+      } catch (error) {
+        console.warn("playlist fetch failed, using embedded fallback", error);
+        try {
+          const fallbackNode = document.getElementById("playlistFallback");
+          const fallbackData = JSON.parse(fallbackNode.textContent);
+          playlist = Array.isArray(fallbackData.tracks) ? fallbackData.tracks : [];
+          if (!playlist.length) {
+            throw new Error("embedded fallback playlist is empty");
+          }
+          setStatus("Fallback aktiv // embedded playlist");
+          loadTrack(0, false);
+        } catch (fallbackError) {
+          console.error(fallbackError);
+          playlist = [];
+          setStatus("Playlist konnte nicht geladen werden");
+          queuePlaylistLcd(
+            "Track queue // fault",
+            "Fehler beim Laden der Playlist",
+            "Fehler beim Laden von docs/story/archiv/mp3/playlist.json und Fallback",
+            true
+          );
+          updateNowPlaying();
+          renderPlaylist();
+        }
+      }
+    }
+
+    function drawIdleScope(ctx, width, height) {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "#081114";
+      ctx.fillRect(0, 0, width, height);
+      const mid = height / 2;
+      ctx.strokeStyle = "rgba(141,240,202,0.16)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, mid);
+      ctx.lineTo(width, mid);
+      ctx.stroke();
+
+      const dots = 180;
+      for (let i = 0; i < dots; i += 1) {
+        const x = Math.random() * width;
+        const y = Math.random() * height;
+        const alpha = 0.03 + Math.random() * 0.08;
+        ctx.fillStyle = `rgba(235,245,255,${alpha})`;
+        ctx.fillRect(x, y, 1.1, 1.1);
+      }
+    }
+
+    function updateLeds(level) {
+      const leds = [...ledRow.children];
+      const litCount = Math.max(0, Math.min(leds.length, Math.round(level * leds.length)));
+      const flickerSeed = (audio.currentTime || 0) * 19.7 + performance.now() * 0.006;
+      leds.forEach((led, index) => {
+        led.className = "led";
+        const ratio = index / Math.max(1, leds.length - 1);
+        const edgeDistance = litCount > 0 ? Math.abs(index - (litCount - 1)) : leds.length;
+        const instability = Math.max(0, Math.min(1, (level * 0.75) + (ratio * 0.35)));
+        const wobble =
+          Math.sin(flickerSeed + index * 0.91) * 0.5 +
+          Math.sin(flickerSeed * 1.73 + index * 1.87) * 0.35 +
+          (Math.random() - 0.5) * 0.45;
+        const shouldSpark =
+          level > 0.18 &&
+          index >= litCount &&
+          index <= litCount + 1 &&
+          wobble > (0.64 - instability * 0.2);
+        const shouldDrop =
+          index < litCount &&
+          edgeDistance <= 2 &&
+          wobble < (-0.74 + instability * 0.18);
+
+        if ((index < litCount && !shouldDrop) || shouldSpark) {
+          const band = ratio > 0.72 ? "high" : ratio > 0.42 ? "mid" : "low";
+          led.classList.add("active", band);
+        }
+      });
+    }
+
+    function computeBassLevelFromDecoded() {
+      const range = getDecodedWindowRange();
+      if (!range) return null;
+      const { startSample, endSample } = range;
+      const sampleRate = fileWaveBuffer.sampleRate;
+      const coarseStep = Math.max(1, Math.floor(sampleRate / 180));
+      let energy = 0;
+      let count = 0;
+      let prev = fileWaveChannel[startSample] || 0;
+      for (let s = startSample + coarseStep; s <= endSample; s += coarseStep) {
+        const current = fileWaveChannel[s] || 0;
+        const lowPassed = prev * 0.88 + current * 0.12;
+        energy += Math.abs(lowPassed);
+        prev = lowPassed;
+        count += 1;
+      }
+      if (!count) return 0;
+      return Math.max(0, Math.min(1, (energy / count) * 3.4));
+    }
+
+    function animateScope() {
+      const ctx = scopeCanvas.getContext("2d");
+      const width = scopeCanvas.width;
+      const height = scopeCanvas.height;
+
+      if (!scopeEnabled) {
+        drawIdleScope(ctx, width, height);
+        animationFrameId = requestAnimationFrame(animateScope);
+        return;
+      }
+
+      let avg = computeFakeLevel();
+      const now = (audio.currentTime || 0) + performance.now() * 0.0002;
+      let scopeQuality = Math.round(32 + avg * 68);
+      const hasRealWave = usingRealWave && analyser && !audio.paused;
+      const hasDecodedWave = !!(fileWaveBuffer && fileWaveChannel && audio.duration);
+      let bassLevel = avg;
+
+      if (!hasDecodedWave && audio.paused) {
+        scopeMode.textContent = "Waveform // standby";
+        drawIdleScope(ctx, width, height);
+        updateLeds(0.06);
+        scopeSignal.textContent = "Level 00";
+        animationFrameId = requestAnimationFrame(animateScope);
+        return;
+      }
+
+      if (hasRealWave) {
+        analyser.getByteTimeDomainData(timeData);
+        analyser.getByteFrequencyData(freqData);
+        let freqAvg = 0;
+        for (let i = 0; i < freqData.length; i += 1) freqAvg += freqData[i];
+        avg = freqAvg / (freqData.length * 255);
+        scopeQuality = Math.round(36 + avg * 64);
+      }
+
+      if (hasRealWave) {
+        let lowFreq = 0;
+        const limit = Math.max(8, Math.floor(freqData.length * 0.08));
+        for (let i = 0; i < limit; i += 1) lowFreq += freqData[i];
+        bassLevel = (lowFreq / limit) / 255;
+      } else if (hasDecodedWave) {
+        bassLevel = computeBassLevelFromDecoded() ?? avg;
+      }
+
+      const beatPulse = Math.max(0, Math.min(1, (bassLevel * 1.18) + (avg * 0.14)));
+      const ledDrive = Math.max(0, Math.min(1, (bassLevel * 1.68) + (avg * 0.16)));
+      document.documentElement.style.setProperty("--beat-pulse", String(beatPulse));
+
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "rgba(118, 128, 140, 0.18)";
+      ctx.fillRect(0, 0, width, height);
+
+      const scanY = ((now * 120) % height);
+      ctx.strokeStyle = "rgba(147,240,191,0.09)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, scanY);
+      ctx.lineTo(width, scanY);
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(141,240,202,0.12)";
+      ctx.lineWidth = 1;
+      for (let y = 24; y < height; y += 28) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = "#8df0ca";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      const mid = height / 2;
+      if (hasRealWave) {
+        const ampBoost = 0.78 + controls.volume * 0.5;
+        for (let x = 0; x <= width; x += 1) {
+          const p = x / width;
+          const idx = Math.floor(p * (timeData.length - 1));
+          const sample = (timeData[idx] - 128) / 128;
+          const grit = (Math.random() - 0.5) * (3 + (1 - avg) * 12);
+          const y = mid + sample * (height * 0.34) * ampBoost + grit;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+      } else if (hasDecodedWave) {
+        const { startSample, endSample } = getDecodedWindowRange();
+        const ampBoost = 1.18 + controls.volume * 0.42;
+        const smoothWindow = 12;
+        for (let x = 0; x <= width; x += 1) {
+          const p = x / width;
+          const idx = Math.min(endSample, Math.max(startSample, startSample + Math.floor((endSample - startSample) * p)));
+          let accum = 0;
+          let count = 0;
+          const from = Math.max(startSample, idx - smoothWindow);
+          const to = Math.min(endSample, idx + smoothWindow);
+          for (let s = from; s <= to; s += 1) {
+            accum += fileWaveChannel[s] || 0;
+            count += 1;
+          }
+          const sample = count ? accum / count : 0;
+          const y = mid + sample * (height * 0.42) * ampBoost;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+      } else {
+        const amplitude = 48 + (scopeQuality * 2.1);
+        const staticWarp = (1 - avg) * 0.9;
+        const cycles = 18;
+        const speed = audio.paused ? 1.4 : 2.6 + controls.volume * 1.2;
+        const noise = 8 + ((1 - avg) * 18);
+        for (let x = 0; x <= width; x += 1) {
+          const p = x / width;
+          const env = 0.45 + 0.65 * (0.5 + 0.5 * Math.sin((p * 3.1 * Math.PI * 2) + now * 1.15));
+          const fm = Math.sin((p * 4.2) + now * 2.1 + staticWarp * 1.2) * (scopeQuality / 140);
+          const carrier = Math.sin((p * 15 * Math.PI * 2) + now * speed + fm);
+          const grit = Math.sin((p * 93) + now * (8.5 + staticWarp * 3.8)) * (4 + staticWarp * 10);
+          const y = mid + carrier * amplitude * env + grit + (Math.random() - 0.5) * noise;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+      }
+      ctx.stroke();
+
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = "rgba(141,240,202,0.35)";
+      ctx.beginPath();
+      if (hasRealWave) {
+        const ghostBoost = 0.66;
+        for (let x = 0; x <= width; x += 2) {
+          const p = x / width;
+          const idx = Math.floor(p * (timeData.length - 1));
+          const idx2 = Math.min(timeData.length - 1, idx + 18);
+          const sample = (timeData[idx2] - 128) / 128;
+          const y = mid + sample * (height * 0.24) * ghostBoost;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+      } else if (hasDecodedWave) {
+        const { startSample, endSample } = getDecodedWindowRange();
+        const ghostBoost = 0.82;
+        const ghostWindow = 18;
+        for (let x = 0; x <= width; x += 2) {
+          const p = x / width;
+          const idx = Math.min(endSample, Math.max(startSample, startSample + Math.floor((endSample - startSample) * p) + 24));
+          let accum = 0;
+          let count = 0;
+          const from = Math.max(startSample, idx - ghostWindow);
+          const to = Math.min(endSample, idx + ghostWindow);
+          for (let s = from; s <= to; s += 1) {
+            accum += fileWaveChannel[s] || 0;
+            count += 1;
+          }
+          const sample = count ? accum / count : 0;
+          const y = mid + sample * (height * 0.24) * ghostBoost;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+      } else {
+        const amplitude = 48 + (scopeQuality * 2.1);
+        const staticWarp = (1 - avg) * 0.9;
+        const cycles = 18;
+        const speed = audio.paused ? 1.4 : 2.6 + controls.volume * 1.2;
+        for (let x = 0; x <= width; x += 2) {
+          const p = x / width;
+          const env = 0.45 + 0.65 * (0.5 + 0.5 * Math.sin((p * 3.1 * Math.PI * 2) + now * 1.15 + 0.7));
+          const carrier = Math.sin((p * cycles * Math.PI * 2) + now * speed + 0.9 + staticWarp * 0.8);
+          const shimmer = Math.sin((p * 57) + now * 5.4) * (3 + staticWarp * 7);
+          const y = mid + carrier * (amplitude * 0.72) * env + shimmer;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(255,209,102,0.72)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      const bars = 70;
+      for (let i = 0; i < bars; i += 1) {
+        let bar;
+        if (hasDecodedWave) {
+          const { startSample, endSample } = getDecodedWindowRange();
+          const span = Math.max(1, endSample - startSample);
+          const chunkStart = startSample + Math.floor((i / bars) * span);
+          const chunkEnd = Math.min(endSample, startSample + Math.floor(((i + 1) / bars) * span));
+          let peak = 0;
+          for (let s = chunkStart; s <= chunkEnd; s += 8) {
+            const value = Math.abs(fileWaveChannel[s] || 0);
+            if (value > peak) peak = value;
+          }
+          bar = Math.max(height * 0.04, peak * (height * 0.42) * (0.9 + controls.volume * 0.2));
+        } else if (hasRealWave) {
+          const idx = Math.floor((i / bars) * freqData.length);
+          bar = (freqData[idx] / 255) * (height * 0.34);
+        } else {
+          const swing = Math.sin((i * 0.48) + (audio.currentTime || 0) * 6.5);
+          bar = (height * 0.1) + ((avg * height * 0.22) * Math.max(0.1, swing + 0.9));
+        }
+        const x = i * (width / bars);
+        ctx.moveTo(x, height);
+        ctx.lineTo(x, height - bar);
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(147,240,191,0.18)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, mid);
+      ctx.lineTo(width, mid);
+      ctx.stroke();
+
+      const playheadX = Math.floor(width / 2) + 0.5;
+      ctx.strokeStyle = "rgba(255, 241, 189, 0.82)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(playheadX, 0);
+      ctx.lineTo(playheadX, height);
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(255, 209, 102, 0.22)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(playheadX, 18);
+      ctx.lineTo(playheadX, height - 18);
+      ctx.stroke();
+
+      const snowStrength = Math.max(0, 1 - avg) * (hasRealWave ? 0.7 : 1);
+      if (snowStrength > 0.08) {
+        const dots = Math.floor(180 + snowStrength * 720);
+        for (let i = 0; i < dots; i += 1) {
+          const x = Math.random() * width;
+          const y = Math.random() * height;
+          const alpha = 0.05 + Math.random() * (0.12 + snowStrength * 0.22);
+          ctx.fillStyle = `rgba(235,245,255,${alpha})`;
+          ctx.fillRect(x, y, 1.2, 1.2);
+        }
+        const bands = Math.floor(1 + snowStrength * 5);
+        for (let i = 0; i < bands; i += 1) {
+          const y = Math.random() * height;
+          const bandHeight = 1 + Math.random() * (3 + snowStrength * 5);
+          const alpha = 0.04 + snowStrength * 0.14;
+          ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+          ctx.fillRect(0, y, width, bandHeight);
+        }
+      }
+
+      updateLeds(ledDrive);
+      scopeSignal.textContent = `Level ${String(Math.round(avg * 99)).padStart(2, "0")}`;
+      animationFrameId = requestAnimationFrame(animateScope);
+    }
+
+    audio.addEventListener("loadedmetadata", () => {
+      durationEl.textContent = formatTime(audio.duration);
+      seekbar.value = "0";
+      setStatus(`Track bereit // ${playlist[currentIndex]?.title || "unknown"}`);
+      syncTimedLyrics(true);
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      currentTimeEl.textContent = formatTime(audio.currentTime);
+      durationEl.textContent = formatTime(audio.duration);
+      const progress = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+      seekbar.value = String(progress);
+      visualTimeOverride = null;
+      syncTimedLyrics();
+    });
+
+    audio.addEventListener("play", async () => {
+      ensureAnalyser();
+      updatePlayButton();
+      setStatus(`Signal heiss // ${playlist[currentIndex]?.title || "playing"}`);
+    });
+
+    audio.addEventListener("pause", () => {
+      updatePlayButton();
+      setStatus(`Signal stabil // ${playlist[currentIndex]?.title || "paused"}`);
+    });
+
+    audio.addEventListener("canplay", () => {
+      setStatus(`Can play // ${playlist[currentIndex]?.title || "track"}`);
+    });
+
+    audio.addEventListener("playing", () => {
+      setStatus(`Playing // ${playlist[currentIndex]?.title || "track"}`);
+    });
+
+    audio.addEventListener("canplaythrough", () => {
+      setStatus(`Track gepuffert // ${playlist[currentIndex]?.title || "track"}`);
+    });
+
+    audio.addEventListener("ended", () => {
+      if (!playlist.length) return;
+      if (isRepeat) {
+        audio.currentTime = 0;
+        audio.play();
+        return;
+      }
+      loadTrack(nextIndex(), true);
+    });
+
+    audio.addEventListener("error", () => {
+      const mediaError = audio.error;
+      const code = mediaError ? mediaError.code : 0;
+      const reasons = {
+        1: "Ladevorgang abgebrochen",
+        2: "Netzwerkfehler beim Laden",
+        3: "Datei ist dekodierbar, aber Wiedergabe schlug fehl",
+        4: "Format oder Pfad wird nicht unterstuetzt"
+      };
+      setStatus(`Audiofehler // ${reasons[code] || "Unbekannter Fehler"}`);
+      metricMode.textContent = "Audio error";
+    });
+
+
+    seekbar.addEventListener("input", () => {
+      if (!audio.duration) return;
+      const targetTime = (Number(seekbar.value) / 100) * audio.duration;
+      visualTimeOverride = targetTime;
+      audio.currentTime = targetTime;
+    });
+
+    audio.addEventListener("seeking", () => {
+      visualTimeOverride = audio.currentTime;
+    });
+
+    audio.addEventListener("seeked", () => {
+      visualTimeOverride = null;
+    });
+
+    playBtn.addEventListener("click", () => {
+      if (!playlist.length) return;
+      if (currentIndex === -1) {
+        loadTrack(0, true);
+        return;
+      }
+      if (audio.paused) {
+        audio.play().catch((error) => {
+          console.error(error);
+          setStatus("Playback blockiert // Browser oder Audiofehler");
+        });
+      } else {
+        audio.pause();
+      }
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (!playlist.length) return;
+      loadTrack(prevIndex(), true);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (!playlist.length) return;
+      loadTrack(nextIndex(), true);
+    });
+
+    shuffleBtn.addEventListener("change", () => {
+      isShuffle = shuffleBtn.checked;
+      shuffleBtn.setAttribute("aria-label", isShuffle ? "Shuffle an" : "Shuffle aus");
+      shuffleBtn.title = isShuffle ? "Shuffle an" : "Shuffle aus";
+    });
+
+    repeatBtn.addEventListener("change", () => {
+      isRepeat = repeatBtn.checked;
+      repeatBtn.setAttribute("aria-label", isRepeat ? "Repeat an" : "Repeat aus");
+      repeatBtn.title = isRepeat ? "Repeat an" : "Repeat aus";
+    });
+
+    scopeToggleBtn.addEventListener("change", () => {
+      scopeEnabled = scopeToggleBtn.checked;
+      scopeToggleBtn.setAttribute("aria-label", scopeEnabled ? "Display an" : "Display aus");
+      scopeToggleBtn.title = scopeEnabled ? "Display an" : "Display aus";
+      scopeMode.textContent = scopeEnabled ? "Waveform // live" : "Waveform // muted";
+      if (!scopeEnabled) updateLeds(0);
+    });
+
+    bindInteractiveKnob(volumeKnob, "volume");
+
+    shuffleBtn.checked = isShuffle;
+    repeatBtn.checked = isRepeat;
+    scopeToggleBtn.checked = scopeEnabled;
+    shuffleBtn.setAttribute("aria-label", "Shuffle aus");
+    shuffleBtn.title = "Shuffle aus";
+    repeatBtn.setAttribute("aria-label", "Repeat aus");
+    repeatBtn.title = "Repeat aus";
+    scopeToggleBtn.setAttribute("aria-label", "Display an");
+    scopeToggleBtn.title = "Display an";
+
+    applyVolume();
+    renderTicker("Signal stabil // Lade Playlist");
+    updatePlayButton();
+    updateNowPlaying();
+    renderPlaylist();
+    drawIdleScope(scopeCanvas.getContext("2d"), scopeCanvas.width, scopeCanvas.height);
+    animateScope();
+    loadPlaylist();
+  </script>
+  <script defer src="/analytics-loader.js"></script>
 </body>
 </html>
+
