@@ -109,11 +109,12 @@
           </div>
         </section>
 
-        <section class="module-card" data-component="NowPlaying">
-          <div class="module-card-body">
-            <article class="archive-card" data-region="track">
-              <img id="coverImage" src="./assets/ddd_logo_transparent_dark_bgs.png" alt="Doomsday Dispatch Sticker" />
-              <div class="archive-card-copy">
+        </div>
+      </article>
+
+      <section class="specimen-section" data-component="NowPlaying">
+          <div class="archive-card-copy" data-region="track">
+              <img id="coverImage" src="./assets/ddd_logo_transparent_dark_bgs.png" alt="" hidden>
               <span class="ddd-label">NOW PLAYING</span>
               <h2 id="nowTitle">Keine Tracks geladen</h2>
               <p id="nowMeta">Lege MP3-Dateien in <code>mp3/</code> ab und trage sie in <code>playlist.json</code> ein.</p>
@@ -125,10 +126,7 @@
                 <div class="led-row" id="ledRow" aria-label="20-Segment Signal-LED Pegelanzeige"></div>
               </div>
               </div>
-            </article>
             </div>
-          </div>
-
           <div class="archive-grid">
             <div class="archive-card archive-card--text"><div class="archive-card-copy">
               <span class="ddd-label">ARTIST</span><strong id="metricArtist">-</strong>
@@ -142,16 +140,12 @@
             <div class="archive-card archive-card--text"><div class="archive-card-copy">
               <span class="ddd-label">MODE</span><strong id="metricMode">Deck idle</strong>
             </div></div>
-          </div>
-
         </section>
-      </article>
 
       <section class="archive-section" data-component="PlaylistDeck" open>
         <div class="archive-section-body">
-        <div class="archive-card archive-card--text" data-component="LcdDisplay" data-state="reading">
+        <div data-component="LcdDisplay" data-state="reading">
         <div id="playlistDeck">
-          <img src="./assets/chimaeren-sprite.png" alt="" aria-hidden="true" />
           <div class="archive-card-copy">
             <span class="ddd-label">PLAYLIST DECK</span>
             <h3>Wasteland Playlist</h3>
@@ -169,7 +163,6 @@
           <div class="archive-grid" id="playlist"></div>
         </div>
         </div>
-      </div>
       </section>
     </section>
 
