@@ -25,7 +25,7 @@ body {
 }
 button, input, select { font: inherit; }
 button { cursor: pointer; }
-.radio { width: min(1440px, 100%); margin: 0 auto; }
+.radio { width: min(1200px, calc(100% - 48px)); margin: 18px auto 0; }
 .topbar { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding-bottom: 22px; border-bottom: 1px solid var(--archive-line); }
 .brand { display: flex; align-items: center; gap: 16px; min-width: 0; }
 .logo-box { display: grid; width: 76px; height: 76px; place-items: center; padding: 8px; border: 1px solid var(--archive-line); border-radius: 10px; background: #0d0b0a; }
@@ -35,7 +35,7 @@ h1 { color: var(--archive-text); font-family: var(--archive-display); font-size:
 .ticker { min-width: min(360px, 100%); padding: 10px 12px; border: 1px solid var(--archive-line); border-radius: 7px; background: var(--archive-screen); color: var(--archive-signal); font: 700 .72rem/1.2 var(--archive-mono); text-transform: uppercase; }
 .layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(300px, .8fr); gap: 18px; padding-top: 18px; }
 .left-stack { display: grid; gap: 18px; min-width: 0; }
-.module, .deck { border: 1px solid var(--archive-line); border-radius: 9px; background: var(--archive-panel); box-shadow: 0 18px 44px rgba(0,0,0,.2); }
+.module, .deck { border: 1px solid var(--archive-line); border-radius: var(--ddd-radius-panel, 6px); background: var(--archive-panel); box-shadow: 0 18px 44px rgba(0,0,0,.2); }
 .module { padding: 18px; }
 .scope-shell { padding: 10px; }
 .scope-bezel { padding: 8px; border: 1px solid rgba(209,255,69,.18); background: #0d0b0a; }

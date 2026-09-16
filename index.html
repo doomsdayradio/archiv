@@ -26,22 +26,33 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="radio">
-    <header class="topbar">
-      <div class="brand">
-        <div class="logo-box">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="rust-stain a" aria-hidden="true"></div>
+  <div class="rust-stain b" aria-hidden="true"></div>
+  <div class="corner tl" aria-hidden="true"></div>
+  <div class="corner tr" aria-hidden="true"></div>
+  <div class="corner bl" aria-hidden="true"></div>
+  <div class="corner br" aria-hidden="true"></div>
+
+  <main class="radio specimen">
+    <header class="topbar specimen-header">
+      <div class="brand wordmark">
+        <div class="logo-box wordmark-mark">
           <img src="./assets/ddd_logo_transparent_dark_bgs.png" alt="Doomsday Dispatch Logo" />
         </div>
-        <div>
+        <div class="wordmark-text">
+          <span class="ddd-label">Audio Archive // Radio Deck</span>
           <h1>DOOMSDAY RADIO DECK</h1>
         </div>
       </div>
-      <div class="ticker" id="statusText" aria-label="Signal stabil // Lade Playlist"></div>
+      <div class="ticker system-status-pill" id="statusText" aria-label="Signal stabil // Lade Playlist"></div>
     </header>
 
     <section class="layout">
       <section class="left-stack">
-        <section class="module scope-shell">
+        <section class="module-card module scope-shell">
           <div class="scope-bezel">
             <div class="scope-screen">
               <canvas id="scopeCanvas" width="1100" height="320"></canvas>
@@ -53,7 +64,7 @@
           </div>
         </section>
 
-        <section class="module transport">
+        <section class="module-card module transport">
           <div class="progress-meta">
             <span id="currentTime">00:00</span>
             <span id="duration">00:00</span>
@@ -62,9 +73,9 @@
 
           <div class="control-row">
             <div class="button-row">
-              <button id="prevBtn" class="blink-hint icon-btn" type="button" aria-label="Vorheriger Track" title="Vorheriger Track"><i class="fa-solid fa-backward-step" aria-hidden="true"></i></button>
-              <button id="playBtn" class="button-main blink-hint icon-btn" type="button" aria-label="Wiedergabe starten" title="Wiedergabe starten"><i class="fa-solid fa-play" aria-hidden="true"></i></button>
-              <button id="nextBtn" class="blink-hint icon-btn" type="button" aria-label="Nächster Track" title="Nächster Track"><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button>
+              <button id="prevBtn" class="blink-hint icon-btn ddd-focus" type="button" aria-label="Vorheriger Track" title="Vorheriger Track"><i class="fa-solid fa-backward-step" aria-hidden="true"></i></button>
+              <button id="playBtn" class="button-main blink-hint icon-btn ddd-focus" type="button" aria-label="Wiedergabe starten" title="Wiedergabe starten"><i class="fa-solid fa-play" aria-hidden="true"></i></button>
+              <button id="nextBtn" class="blink-hint icon-btn ddd-focus" type="button" aria-label="Nächster Track" title="Nächster Track"><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button>
             </div>
 
             <div class="knob-rack">
@@ -123,7 +134,7 @@
 
         </section>
 
-        <section class="module">
+        <section class="module-card module">
           <div class="np-grid">
             <div class="cover">
               <img id="coverImage" src="./assets/ddd_logo_transparent_dark_bgs.png" alt="Doomsday Dispatch Sticker" />
@@ -160,7 +171,7 @@
       </section>
 
       <aside class="right-panel">
-        <div class="deck">
+        <div class="deck module-card">
         <div class="lcd playlist-deck" id="playlistDeck">
           <img class="playlist-bg-art" src="./assets/chimaeren-sprite.png" alt="" aria-hidden="true" />
           <div class="playlist-head">
