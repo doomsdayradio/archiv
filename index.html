@@ -36,8 +36,8 @@
   <div class="corner bl" aria-hidden="true"></div>
   <div class="corner br" aria-hidden="true"></div>
 
-  <main class="radio specimen">
-    <header class="topbar specimen-header">
+  <main class="radio specimen radio-chassis" data-component="RadioChassis">
+    <header class="topbar specimen-header terminal-bar" data-component="TerminalBar">
       <div class="brand wordmark">
         <div class="logo-box wordmark-mark">
           <img src="./assets/ddd_logo_transparent_dark_bgs.png" alt="Doomsday Dispatch Logo" />
@@ -50,9 +50,9 @@
       <div class="ticker system-status-pill" id="statusText" aria-label="Signal stabil // Lade Playlist"></div>
     </header>
 
-    <section class="layout">
-      <section class="left-stack">
-        <section class="module-card module scope-shell">
+    <section class="layout" data-region="content">
+      <section class="left-stack signal-rail" data-component="SignalRail">
+        <section class="module-card module scope-shell waveform-display" data-component="WaveformDisplay" data-state="active">
           <div class="scope-bezel">
             <div class="scope-screen">
               <canvas id="scopeCanvas" width="1100" height="320"></canvas>
@@ -64,7 +64,7 @@
           </div>
         </section>
 
-        <section class="module-card module transport">
+        <section class="module-card module transport transport-controls" data-component="TransportControls">
           <div class="progress-meta">
             <span id="currentTime">00:00</span>
             <span id="duration">00:00</span>
@@ -78,7 +78,7 @@
               <button id="nextBtn" class="blink-hint icon-btn ddd-focus" type="button" aria-label="Nächster Track" title="Nächster Track"><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button>
             </div>
 
-            <div class="knob-rack">
+            <div class="knob-rack hardware-knob" data-component="HardwareKnob">
               <div class="knob-unit">
                 <div class="knob-shell">
                   <div
@@ -98,7 +98,7 @@
               </div>
             </div>
 
-            <div class="switch-bank">
+            <div class="switch-bank toggle-bank" data-component="ToggleBank">
               <div class="toggle-switch">
                 <input id="shuffleBtn" type="checkbox" />
                 <label class="toggle-hardware" for="shuffleBtn" aria-label="Shuffle">
@@ -134,8 +134,8 @@
 
         </section>
 
-        <section class="module-card module">
-          <div class="np-grid">
+        <section class="module-card module now-playing" data-component="NowPlaying">
+          <div class="np-grid" data-region="track">
             <div class="cover">
               <img id="coverImage" src="./assets/ddd_logo_transparent_dark_bgs.png" alt="Doomsday Dispatch Sticker" />
             </div>
@@ -171,8 +171,8 @@
       </section>
 
       <aside class="right-panel">
-        <div class="deck module-card">
-        <div class="lcd playlist-deck" id="playlistDeck">
+        <div class="deck module-card playlist-deck" data-component="PlaylistDeck">
+        <div class="lcd lcd-reading" id="playlistDeck" data-component="LcdDisplay" data-state="reading">
           <img class="playlist-bg-art" src="./assets/chimaeren-sprite.png" alt="" aria-hidden="true" />
           <div class="playlist-head">
             <h3 class="playlist-title">Wasteland Playlist</h3>
