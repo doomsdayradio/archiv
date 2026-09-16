@@ -85,11 +85,12 @@ h1 { color: var(--archive-text); font-family: var(--archive-display); font-size:
 .playlist-lag-meta { margin-top: 5px; color: var(--archive-muted); font-size: .72rem; }
 .lyrics-body { max-height: 180px; overflow: auto; white-space: pre-wrap; }
 .playlist { display: grid; gap: 8px; padding-top: 16px; }
-.playlist-item { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 10px; padding: 10px; border: 1px solid transparent; border-radius: 6px; color: var(--archive-muted); text-align: left; background: transparent; }
-.playlist-item:hover, .playlist-item.active { border-color: var(--archive-line); background: var(--archive-raised); color: var(--archive-text); }
-.playlist-item-index { color: var(--archive-accent); font: 700 .72rem var(--archive-mono); }
-.playlist-item-title { overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
-.playlist-item-meta { margin-top: 3px; font: .68rem var(--archive-mono); }
+.track { display: grid; gap: 4px; width: 100%; padding: 11px; border: 1px solid transparent; border-radius: 6px; color: var(--archive-muted); text-align: left; background: transparent; }
+.track:hover, .track.active { border-color: var(--archive-line); background: var(--archive-raised); color: var(--archive-text); }
+.track-artist { color: var(--archive-accent); font: 700 .66rem var(--archive-mono); letter-spacing: .06em; text-transform: uppercase; }
+.track-name { overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.track-description { overflow: hidden; color: var(--archive-muted); font-size: .78rem; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.track-footer { display: flex; justify-content: space-between; gap: 10px; color: var(--archive-muted); font: .66rem var(--archive-mono); text-transform: uppercase; }
 .hidden-audio { display: none; }
 @media (max-width: 900px) { body { padding: 14px; } .topbar, .control-row { align-items: stretch; flex-direction: column; } .ticker { min-width: 0; width: 100%; } .layout { grid-template-columns: 1fr; } .knob-rack { margin-left: 0; } .status-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .brand { align-items: flex-start; } .logo-box { width: 58px; height: 58px; } h1 { font-size: 3rem; } .module { padding: 14px; } .switch-bank { justify-content: space-between; } .np-grid { align-items: center; } .cover { flex-basis: 76px; padding: 8px; } }
