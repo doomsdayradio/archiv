@@ -1,6 +1,15 @@
 {
   "tracks": [
     {
+      "title": "Wir berichten, selbst wenn keiner mehr zuhört",
+      "artist": "Doomsday Radio Archiv",
+      "file": "kraterarchiv_wir_berichten_selbst_wenn_keiner_mehr_zuhoert.mp3",
+      "zone": "Kraterarchiv",
+      "duration_hint": "31 MB Hörbuch",
+      "description": "Die vollständige Hörbuchfassung der letzten Sendung von Viktor Weiß.",
+      "source": "live archiv/audio/doomsday-archiv-final.mp3"
+    },
+    {
       "title": "Ende Offen - Folge 1: Funktionstest",
       "artist": "Doomsday Dispatch",
       "file": "ddd_ende_offen.mp3",
