@@ -23,7 +23,6 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="stylesheet" href="/design-system.css" />
-  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
@@ -36,114 +35,88 @@
   <div class="corner bl" aria-hidden="true"></div>
   <div class="corner br" aria-hidden="true"></div>
 
-  <main class="radio specimen radio-chassis" data-component="RadioChassis">
-    <header class="topbar specimen-header terminal-bar" data-component="TerminalBar">
-      <div class="brand wordmark">
-        <div class="logo-box wordmark-mark">
+  <main class="specimen" data-component="RadioChassis">
+    <header class="specimen-header" data-component="TerminalBar">
+      <div class="wordmark">
+        <span class="wordmark-mark">
           <img src="./assets/ddd_logo_transparent_dark_bgs.png" alt="Doomsday Dispatch Logo" />
-        </div>
+        </span>
         <div class="wordmark-text">
           <span class="ddd-label">Audio Archive // Radio Deck</span>
-          <h1>DOOMSDAY RADIO DECK</h1>
+          <strong>Doomsday Radio Deck</strong>
         </div>
       </div>
-      <div class="ticker system-status-pill" id="statusText" aria-label="Signal stabil // Lade Playlist"></div>
+      <div class="system-status-pill" id="statusText" aria-label="Signal stabil // Lade Playlist"></div>
     </header>
 
-    <section class="layout" data-region="content">
-      <section class="left-stack signal-rail" data-component="SignalRail">
-        <section class="module-card module waveform-display" data-component="WaveformDisplay" data-state="active">
-          <div class="scope-card">
-            <div class="scope-header">
-              <span class="sample-label" id="scopeMode">WAVEFORM // STANDBY</span>
-              <span class="scope-metric" id="scopeSignal">LEVEL 00</span>
-            </div>
-            <div class="scope-screen">
-              <canvas id="scopeCanvas" width="640" height="86" aria-label="Echtzeit-Waveform-Monitor"></canvas>
-            </div>
+    <section class="specimen-section" data-region="content">
+      <article class="module-card" data-component="ModuleCard">
+        <div class="module-card-header">
+          <span class="header-left"><span class="status-indicator-dot"></span><span class="sample-label">ARCHIVE PLAYER // SIGNAL DECK</span></span>
+          <span class="module-card-id">NODE-07 // ONLINE</span>
+        </div>
+        <div class="module-card-body">
+        <section class="scope-card" data-component="WaveformDisplay" data-state="active">
+          <div class="scope-header">
+            <span class="sample-label" id="scopeMode">WAVEFORM // STANDBY</span>
+            <span class="scope-metric" id="scopeSignal">LEVEL 00</span>
+          </div>
+          <div class="scope-screen">
+            <canvas id="scopeCanvas" width="640" height="86" aria-label="Echtzeit-Waveform-Monitor"></canvas>
           </div>
         </section>
 
-        <section class="module-card module transport transport-controls" data-component="TransportControls">
-          <div class="progress-meta">
-            <span id="currentTime">00:00</span>
-            <span id="duration">00:00</span>
-          </div>
-          <input id="seekbar" type="range" min="0" max="100" step="0.1" value="0" aria-label="Trackposition" title="Trackposition" />
-
-          <div class="control-row">
-            <div class="button-row">
+        <section class="control-board" data-component="TransportControls">
+          <div class="control-group">
+            <span class="sample-label">PLAYBACK &amp; TRANSPORT</span>
+            <div class="transport-cluster">
               <button id="prevBtn" class="transport-btn transport-btn--prev ddd-focus" type="button" aria-label="Vorheriger Track" title="Vorheriger Track"><span class="transport-icon" aria-hidden="true">⏮</span></button>
               <button id="playBtn" class="transport-btn transport-btn--play is-active ddd-focus" type="button" aria-label="Wiedergabe starten" title="Wiedergabe starten"><span class="transport-icon" aria-hidden="true">▶</span></button>
               <button id="nextBtn" class="transport-btn transport-btn--skip ddd-focus" type="button" aria-label="Nächster Track" title="Nächster Track"><span class="transport-icon" aria-hidden="true">⏭</span></button>
             </div>
-
-            <div class="knob-rack hardware-knob" data-component="HardwareKnob">
-              <div class="knob-unit">
-                <div class="knob-shell">
-                  <div
-                    class="knob"
-                    id="volumeKnob"
-                    role="slider"
-                    tabindex="0"
-                    aria-label="Volume"
-                    aria-valuemin="0"
-                    aria-valuemax="100"
-                    aria-valuenow="85"
-                  >
-                    <div class="knob-scale" id="volumeScale"></div>
-                  </div>
-                </div>
-                <label for="volumeKnob">Volume</label>
-              </div>
-            </div>
-
-            <div class="switch-bank toggle-bank" data-component="ToggleBank">
-              <div class="toggle-switch">
-                <input id="shuffleBtn" type="checkbox" />
-                <label class="toggle-hardware" for="shuffleBtn" aria-label="Shuffle">
-                  <span class="toggle-slot" aria-hidden="true"></span>
-                  <span class="toggle-lever" aria-hidden="true"></span>
-                  <span class="toggle-led" aria-hidden="true"></span>
-                  <span class="toggle-legend" aria-hidden="true"><span>I</span><span>O</span></span>
-                </label>
-                <label class="toggle-caption" for="shuffleBtn">Shuffle</label>
-              </div>
-              <div class="toggle-switch">
-                <input id="repeatBtn" type="checkbox" />
-                <label class="toggle-hardware" for="repeatBtn" aria-label="Repeat">
-                  <span class="toggle-slot" aria-hidden="true"></span>
-                  <span class="toggle-lever" aria-hidden="true"></span>
-                  <span class="toggle-led" aria-hidden="true"></span>
-                  <span class="toggle-legend" aria-hidden="true"><span>I</span><span>O</span></span>
-                </label>
-                <label class="toggle-caption" for="repeatBtn">Repeat</label>
-              </div>
-              <div class="toggle-switch">
-                <input id="scopeToggleBtn" type="checkbox" checked />
-                <label class="toggle-hardware" for="scopeToggleBtn" aria-label="Display">
-                  <span class="toggle-slot" aria-hidden="true"></span>
-                  <span class="toggle-lever" aria-hidden="true"></span>
-                  <span class="toggle-led" aria-hidden="true"></span>
-                  <span class="toggle-legend" aria-hidden="true"><span>I</span><span>O</span></span>
-                </label>
-                <label class="toggle-caption" for="scopeToggleBtn">Display</label>
-              </div>
-            </div>
+          </div>
+          <div class="control-group">
+            <span class="sample-label">SIGNALPEGEL REGLER</span>
+            <label class="range-wrap">
+              <input id="volumeKnob" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="Volume">
+              <span>VOLUME</span>
+            </label>
+          </div>
+          <div class="control-group">
+            <span class="sample-label">TRACKPOSITION</span>
+            <label class="range-wrap">
+              <input id="seekbar" type="range" min="0" max="100" step="0.1" value="0" aria-label="Trackposition" title="Trackposition" />
+              <span><output id="currentTime">00:00</output> / <output id="duration">00:00</output></span>
+            </label>
           </div>
 
+          <div class="control-group">
+            <span class="sample-label">HEBELSCHALTER (TOGGLES)</span>
+            <div class="toggle-cluster" data-component="ToggleBank">
+              <label class="hardware-toggle">
+                <input id="shuffleBtn" type="checkbox" />
+                <i></i><span>SHUFFLE</span>
+              </label>
+              <label class="hardware-toggle">
+                <input id="repeatBtn" type="checkbox" />
+                <i></i><span>REPEAT</span>
+              </label>
+              <label class="hardware-toggle">
+                <input id="scopeToggleBtn" type="checkbox" checked />
+                <i></i><span>DISPLAY</span>
+              </label>
+            </div>
+          </div>
         </section>
 
-        <section class="module-card module now-playing" data-component="NowPlaying">
-          <div class="np-grid" data-region="track">
-            <div class="cover">
+        <section class="module-card" data-component="NowPlaying">
+          <div class="module-card-body">
+            <article class="archive-card" data-region="track">
               <img id="coverImage" src="./assets/ddd_logo_transparent_dark_bgs.png" alt="Doomsday Dispatch Sticker" />
-            </div>
-
-            <div class="np-copy">
-              <div class="eyebrow">Now playing</div>
-              <h2 class="track-title" id="nowTitle">Keine Tracks geladen</h2>
-              <div class="meta" id="nowMeta">Lege MP3-Dateien in <code>docs/story/archiv/mp3/</code> ab und trage sie in <code>docs/story/archiv/mp3/playlist.json</code> ein.</div>
+              <div class="archive-card-copy">
+              <span class="ddd-label">NOW PLAYING</span>
+              <h2 id="nowTitle">Keine Tracks geladen</h2>
+              <p id="nowMeta">Lege MP3-Dateien in <code>mp3/</code> ab und trage sie in <code>playlist.json</code> ein.</p>
               <div class="led-meter-wrapper">
                 <div class="meter-meta">
                   <span class="sample-label">SIGNAL INTENSITY PEAK METER</span>
@@ -151,55 +124,56 @@
                 </div>
                 <div class="led-row" id="ledRow" aria-label="20-Segment Signal-LED Pegelanzeige"></div>
               </div>
+              </div>
+            </article>
             </div>
           </div>
 
-          <div class="status-grid">
-            <div class="status-card">
-              <div class="status-label">Artist</div>
-              <div class="status-value" id="metricArtist">-</div>
-            </div>
-            <div class="status-card">
-              <div class="status-label">Zone</div>
-              <div class="status-value" id="metricZone">-</div>
-            </div>
-            <div class="status-card">
-              <div class="status-label">Track</div>
-              <div class="status-value" id="metricIndex">00 / 00</div>
-            </div>
-            <div class="status-card">
-              <div class="status-label">Mode</div>
-              <div class="status-value" id="metricMode">Deck idle</div>
-            </div>
+          <div class="archive-grid">
+            <div class="archive-card archive-card--text"><div class="archive-card-copy">
+              <span class="ddd-label">ARTIST</span><strong id="metricArtist">-</strong>
+            </div></div>
+            <div class="archive-card archive-card--text"><div class="archive-card-copy">
+              <span class="ddd-label">ZONE</span><strong id="metricZone">-</strong>
+            </div></div>
+            <div class="archive-card archive-card--text"><div class="archive-card-copy">
+              <span class="ddd-label">TRACK</span><strong id="metricIndex">00 / 00</strong>
+            </div></div>
+            <div class="archive-card archive-card--text"><div class="archive-card-copy">
+              <span class="ddd-label">MODE</span><strong id="metricMode">Deck idle</strong>
+            </div></div>
           </div>
 
         </section>
-      </section>
+      </article>
 
-      <aside class="right-panel">
-        <div class="deck module-card playlist-deck" data-component="PlaylistDeck">
-        <div class="lcd lcd-reading" id="playlistDeck" data-component="LcdDisplay" data-state="reading">
-          <img class="playlist-bg-art" src="./assets/chimaeren-sprite.png" alt="" aria-hidden="true" />
-          <div class="playlist-head">
-            <h3 class="playlist-title">Wasteland Playlist</h3>
-            <div class="playlist-sub">Tracks werden aus <code>docs/story/archiv/mp3/playlist.json</code> geladen. MP3-Dateien liegen direkt in <code>docs/story/archiv/mp3/</code>.</div>
+      <section class="archive-section" data-component="PlaylistDeck" open>
+        <div class="archive-section-body">
+        <div class="archive-card archive-card--text" data-component="LcdDisplay" data-state="reading">
+        <div id="playlistDeck">
+          <img src="./assets/chimaeren-sprite.png" alt="" aria-hidden="true" />
+          <div class="archive-card-copy">
+            <span class="ddd-label">PLAYLIST DECK</span>
+            <h3>Wasteland Playlist</h3>
+            <p>Tracks werden aus <code>docs/story/archiv/mp3/playlist.json</code> geladen.</p>
           </div>
-          <div class="playlist-lag-stack">
-            <div class="playlist-info-line" id="playlistInfo">Lade Playlist...</div>
-            <div class="playlist-lag-title" id="playlistLagTitle">Track queue // standby</div>
-            <div class="playlist-lag-meta" id="playlistLagMeta">Kein Track selektiert // warte auf Signal</div>
+          <div class="archive-card-copy">
+            <span class="ddd-label" id="playlistInfo">LADE PLAYLIST...</span>
+            <strong id="playlistLagTitle">Track queue // standby</strong>
+            <p id="playlistLagMeta">Kein Track selektiert // warte auf Signal</p>
           </div>
-          <div class="lyrics-panel">
-            <div class="lyrics-title">Lyrics // standby</div>
-            <div class="lyrics-body" id="lyricsBody">Keine Lyrics geladen // waehle einen Track oder hinterlege "lyrics" in docs/story/archiv/mp3/playlist.json</div>
+          <div class="archive-card-copy">
+            <span class="ddd-label">LYRICS // STANDBY</span>
+            <p id="lyricsBody">Keine Lyrics geladen // waehle einen Track oder hinterlege "lyrics" in docs/story/archiv/mp3/playlist.json</p>
           </div>
-          <div class="playlist" id="playlist"></div>
+          <div class="archive-grid" id="playlist"></div>
         </div>
         </div>
-      </aside>
+      </div>
+      </section>
     </section>
 
-    <audio id="audio" class="hidden-audio" preload="metadata"></audio>
+    <audio id="audio" preload="metadata"></audio>
     <script id="playlistFallback" type="application/json">
       {
         "tracks": [
@@ -254,7 +228,6 @@
     const scopeSignal = document.getElementById("scopeSignal");
     const ledRow = document.getElementById("ledRow");
     const volumeKnob = document.getElementById("volumeKnob");
-    const volumeScale = document.getElementById("volumeScale");
 
     let playlist = [];
     let currentIndex = -1;
@@ -296,18 +269,6 @@
       led.className = "led-segment";
       ledRow.appendChild(led);
     }
-
-    function buildKnobScale(container) {
-      for (let i = 0; i <= 10; i += 1) {
-        const tick = document.createElement("span");
-        tick.className = `knob-tick${i % 5 === 0 ? " major" : ""}`;
-        const angle = -130 + (i * 26);
-        tick.style.transform = `translate(-50%, -50%) rotate(${angle}deg) translateY(-31px)`;
-        container.appendChild(tick);
-      }
-    }
-
-    buildKnobScale(volumeScale);
 
     function bindInteractiveKnob(element, key, step = 0.01) {
       let dragState = null;
@@ -574,16 +535,11 @@
       }, delay);
     }
 
-    function setKnobAngle(element, value) {
-      const angle = -130 + (value * 260);
-      element.style.setProperty("--knob-angle", `${angle}deg`);
-    }
-
     function updateKnobUi(key) {
       const value = controls[key];
       const percent = Math.round(value * 100);
       if (key === "volume") {
-        setKnobAngle(volumeKnob, value);
+        volumeKnob.value = String(value);
         volumeKnob.setAttribute("aria-valuenow", String(percent));
       }
     }
@@ -714,10 +670,9 @@
         );
         const empty = document.createElement("button");
         empty.type = "button";
-        empty.className = "track active";
+        empty.className = "archive-card archive-card--text";
         empty.innerHTML = `
-          <div class="track-name">Keine MP3s geladen</div>
-          <div class="track-description">Lege Dateien in docs/story/archiv/mp3/ ab und trage sie in playlist.json ein.</div>
+          <div class="archive-card-copy"><span class="ddd-label">EMPTY QUEUE</span><h3>Keine MP3s geladen</h3><p>Lege Dateien in docs/story/archiv/mp3/ ab und trage sie in playlist.json ein.</p></div>
         `;
         playlistEl.appendChild(empty);
         return;
@@ -735,15 +690,10 @@
       playlist.forEach((track, index) => {
         const button = document.createElement("button");
         button.type = "button";
-        button.className = `track${index === currentIndex ? " active" : ""}`;
+        button.className = "archive-card archive-card--text";
+        button.setAttribute("aria-current", index === currentIndex ? "true" : "false");
         button.innerHTML = `
-          <div class="track-artist">${track.artist || "Unknown artist"}</div>
-          <div class="track-name">${track.title || track.file}</div>
-          <div class="track-description">${track.description || "Kein Beschreibungstext"}</div>
-          <div class="track-footer">
-            <span>${track.zone || "No zone"}</span>
-            <span>${track.duration_hint || "mp3"}</span>
-          </div>
+          <div class="archive-card-copy"><span class="ddd-label">${track.artist || "Unknown artist"}</span><h3>${track.title || track.file}</h3><p>${track.description || "Kein Beschreibungstext"}</p><span>${track.zone || "No zone"} // ${track.duration_hint || "mp3"}</span></div>
         `;
         button.addEventListener("click", () => loadTrack(index, true));
         playlistEl.appendChild(button);
@@ -1365,7 +1315,7 @@
       if (!scopeEnabled) updateLeds(0);
     });
 
-    bindInteractiveKnob(volumeKnob, "volume");
+    volumeKnob.addEventListener("input", () => setControlValue("volume", Number(volumeKnob.value)));
 
     shuffleBtn.checked = isShuffle;
     repeatBtn.checked = isRepeat;

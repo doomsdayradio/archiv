@@ -30,7 +30,7 @@ Anschließend ist das Radio Deck unter <http://localhost:8000> erreichbar.
 
 ```text
 index.html    Einstiegspunkt der Web-App (Radio Deck & Audiosteuerung)
-style.css     Chassis-Design, CRT-Scope, Regler und LCD-Playlist
+design-system.css  zentral ausgelieferte Doomsday-Radio-Designausgabe
 assets/       Bilder und Texturen
 mp3/          MP3-Dateien und playlist.json
 logbuch/      Transkripte und Episoden-Skripte
