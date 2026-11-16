@@ -1,13 +1,27 @@
 # Doomsday Radio Deck (Archiv)
 
-Interaktiver Audioplayer und Radio-Deck für das Archiv und die Musik aus der Welt von Doomsday Radio.
+## Die Doomsday-Welt
 
-Die Oberfläche bietet:
-- Oszilloskop- und Wellenformanzeige auf CRT-Bildschirm (Canvas mit Audio-Visualisierung)
-- Physische Transport-Steuerung (Play/Pause, Vor/Zurück, Seekbar, Volume-Drehregler)
-- Hardware-Schalter für Shuffle, Repeat und Display
-- Now-Playing-Anzeige mit Cover-Art, Zonen-Metadaten und LED-Kette
-- Playlist-Deck mit synchronisierten Timed Lyrics und Track-Beschreibungen
+**Doomsday Radio ist eine Sendestation aus dem Jahr 2222** — Radio, Geschichten
+und Signale aus einer Zukunft, die noch verhindert werden kann. Ein unabhängiges
+Online-Radio als zusammenhängende Welt: automatisierte Sendungen, Musik,
+Hörspiele, Spiele und Werkzeuge. Jede Komponente ist ein eigener Sender im
+Netzwerk — dieser Service ist einer davon.
+
+```text
+SOURCE MATERIAL  --->  PRODUCTION  --->  TRANSMISSION  --->  YOU
+      lore            services          radio/CDN         [::]
+```
+
+`NO SIGNAL IS EVER TRULY LOST // EST. 2222`
+
+## Archivdeck
+
+Interaktiver MP3-Player und Radio-Deck für die Musik aus der Welt von Doomsday
+Radio. Die Oberfläche bietet Oszilloskop- und Wellenformanzeige, Hardware-
+Transportsteuerung, Shuffle/Repeat, Cover-Art und synchronisierte Lyrics. Die
+EPUB-Bibliothek ist in das separate Repository `doomsdayradio/bibliothek`
+ausgelagert.
 
 ## Lokal starten
 
